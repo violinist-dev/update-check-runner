@@ -27,7 +27,7 @@ RUN composer require league/flysystem twig/twig league/mime-type-detection && co
     # writing this is coincidentally also the highest (we only support Composer version 2)
     # but this has very recently changed, and will probably change again in the future.
     && rm -rf /usr/local/bin/composer \
-    && wget --compression=auto https://getcomposer.org/download/latest-${COMPOSER_VERSION}.x/composer.phar -O /tmp/composer \
+    && curl -fsSL --retry 10 --compressed --retry-all-errors -o  /tmp/composer https://getcomposer.org/download/latest-${COMPOSER_VERSION}.x/composer.phar \
     && chmod 755 /tmp/composer \
     && mv /tmp/composer /usr/local/bin/composer \
     && /usr/local/bin/composer self-update --${COMPOSER_SELF_UPDATE} \
