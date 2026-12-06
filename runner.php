@@ -7,13 +7,15 @@
  * @author eiriksm <eirik@morland.no>
  */
 
+use eiriksm\CosyComposer\CommandExecuter;
+use eiriksm\CosyComposer\CosyComposer;
 use eiriksm\CosyComposer\Message;
+use eiriksm\CosyComposer\ProcessFactory;
 use eiriksm\GitInfo\GitInfo;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\Dotenv\Dotenv;
 use violinist\LicenceCheck\Licence;
 use violinist\LicenceCheck\LicenceChecker;
+use Wa72\SimpleLogger\ArrayLogger;
 
 require_once "vendor/autoload.php";
 
@@ -155,20 +157,11 @@ if (!empty($_SERVER['violinist_hostname'])) {
     $hostname = $_SERVER['violinist_hostname'];
 }
 
-$container = new ContainerBuilder();
-$container->register('logger', 'Wa72\SimpleLogger\ArrayLogger');
-$container->register('process.factory', 'eiriksm\CosyComposer\ProcessFactory');
-$container->register('command', 'eiriksm\CosyComposer\CommandExecuter')
-    ->addArgument(new Reference('logger'))
-    ->addArgument(new Reference('process.factory'));
-$container->register('cosy', 'eiriksm\CosyComposer\CosyComposer')
-    ->addArgument(new Reference('command'))
-    ->addMethodCall('setLogger', [new Reference('logger')])
-    ->addMethodCall('setUrl', [$url])
-    ->addMethodCall('setViolinistHostname', [$hostname]);
-
-/* @var \eiriksm\CosyComposer\CosyComposer $cosy */
-$cosy = $container->get('cosy');
+$logger = new ArrayLogger();
+$cosy = new CosyComposer(new CommandExecuter($logger, new ProcessFactory()));
+$cosy->setLogger($logger);
+$cosy->setUrl($url);
+$cosy->setViolinistHostname($hostname);
 $cosy->setAuthentication($user_token);
 $cosy->setUserToken($user_token);
 $cosy->setForkUser($fork_to);
