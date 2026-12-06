@@ -12,9 +12,6 @@ use eiriksm\CosyComposer\CosyComposer;
 use eiriksm\CosyComposer\Message;
 use eiriksm\CosyComposer\ProcessFactory;
 use eiriksm\GitInfo\GitInfo;
-use Psr\Log\LoggerInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\Dotenv\Dotenv;
 use violinist\LicenceCheck\Licence;
 use violinist\LicenceCheck\LicenceChecker;
@@ -160,18 +157,9 @@ if (!empty($_SERVER['violinist_hostname'])) {
     $hostname = $_SERVER['violinist_hostname'];
 }
 
-$container = new ContainerBuilder();
-$container->autowire(ArrayLogger::class);
-$container->setAlias(LoggerInterface::class, ArrayLogger::class);
-$container->autowire(ProcessFactory::class);
-$container->autowire(CommandExecuter::class);
-$container->autowire(CosyComposer::class)
-    ->setPublic(true)
-    ->addMethodCall('setLogger', [new Reference(LoggerInterface::class)]);
-$container->compile();
-
-/** @var CosyComposer $cosy */
-$cosy = $container->get(CosyComposer::class);
+$logger = new ArrayLogger();
+$cosy = new CosyComposer(new CommandExecuter($logger, new ProcessFactory()));
+$cosy->setLogger($logger);
 $cosy->setUrl($url);
 $cosy->setViolinistHostname($hostname);
 $cosy->setAuthentication($user_token);
