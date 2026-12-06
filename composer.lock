@@ -285,16 +285,16 @@
         },
         {
             "name": "eiriksm/cosy-composer",
-            "version": "1.4.20",
+            "version": "1.4.22",
             "source": {
                 "type": "git",
                 "url": "https://github.com/eiriksm/cosy-composer.git",
-                "reference": "fe7c8db853f9102a6b8fbf0b17fe0bf3567c0ce0"
+                "reference": "95d40b13db5dd6dd411bbcd19e6725b43ebe1905"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eiriksm/cosy-composer/zipball/fe7c8db853f9102a6b8fbf0b17fe0bf3567c0ce0",
-                "reference": "fe7c8db853f9102a6b8fbf0b17fe0bf3567c0ce0",
+                "url": "https://api.github.com/repos/eiriksm/cosy-composer/zipball/95d40b13db5dd6dd411bbcd19e6725b43ebe1905",
+                "reference": "95d40b13db5dd6dd411bbcd19e6725b43ebe1905",
                 "shasum": ""
             },
             "require": {
@@ -346,10 +346,10 @@
             "description": "Library that runs updates for Violinist",
             "support": {
                 "issues": "https://github.com/eiriksm/cosy-composer/issues",
-                "source": "https://github.com/eiriksm/cosy-composer/tree/1.4.20"
+                "source": "https://github.com/eiriksm/cosy-composer/tree/1.4.22"
             },
-            "time": "2026-12-05T17:53:58+00:00",
-            "published-time": "2026-12-05T17:54:13+00:00"
+            "time": "2026-12-06T17:13:27+00:00",
+            "published-time": "2026-12-06T17:13:41+00:00"
         },
         {
             "name": "eiriksm/gitinfo",
@@ -605,16 +605,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.6",
+            "version": "2.13.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2"
+                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
-                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/efbd6638fa19e42cefbe89ed4f3467ed473991bb",
+                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb",
                 "shasum": ""
             },
             "require": {
@@ -704,7 +704,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.6"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.7"
             },
             "funding": [
                 {
@@ -720,8 +720,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-21T23:48:40+00:00",
-            "published-time": "2026-11-21T23:49:39+00:00"
+            "time": "2026-12-06T00:13:21+00:00",
+            "published-time": "2026-12-06T00:14:32+00:00"
         },
         {
             "name": "http-interop/http-factory-guzzle",
