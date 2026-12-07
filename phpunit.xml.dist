@@ -11,6 +11,9 @@
          processIsolation="false"
          stopOnFailure="true">
     <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
         <testsuite name="Violinist tests">
             <directory>tests/Integration</directory>
         </testsuite>

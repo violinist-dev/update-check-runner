@@ -15,10 +15,17 @@ use eiriksm\GitInfo\GitInfo;
 use Symfony\Component\Dotenv\Dotenv;
 use violinist\LicenceCheck\Licence;
 use violinist\LicenceCheck\LicenceChecker;
+use Violinist\UpdateCheckRunner\MissingEnvironmentVariableException;
+use Violinist\UpdateCheckRunner\RunnerConfig;
 use Wa72\SimpleLogger\ArrayLogger;
 
 require_once "vendor/autoload.php";
 
+/**
+ * Prints the messages as JSON and exits.
+ *
+ * @return never
+ */
 function create_output_and_exit($output, $code)
 {
     $json = [];
@@ -37,62 +44,12 @@ function create_output_and_exit($output, $code)
     exit($code);
 }
 
-// These are legacy variables, and should not be used.
-$legacy_to_new_variables = [
-    'user_token' => 'REPO_TOKEN',
-    'project_url' => 'PROJECT_URL',
-    'tokens' => 'TOKENS',
-    'project' => 'PROJECT_DATA',
-    // These ones are considered aliases.
-    'USER_TOKEN' => 'REPO_TOKEN',
-    'REPO_URL' => 'PROJECT_URL',
-];
-foreach ($legacy_to_new_variables as $old => $new) {
-    if (!empty($_SERVER[$old])) {
-        $_SERVER[$new] = $_SERVER[$old];
-    }
+try {
+    $config = RunnerConfig::fromEnv($_SERVER);
+} catch (MissingEnvironmentVariableException $e) {
+    create_output_and_exit([new Message($e->getMessage(), Message::ERROR)], 1);
 }
-
-// These are variables needed for the SaaS version, and only applies to runs
-// for public repos with a token without the repo scope. It also only applies to
-// github repos. These variables should therefore be considered internal, and
-// should not be used, and have no effect, for running the runner in a
-// self-hosted environment. For consistency though, we make sure the variables
-// are set, since we pass them to the runner class.
-foreach (['token_url', 'fork_to'] as $key) {
-    if (!empty($_SERVER[$key])) {
-        continue;
-    }
-    $_SERVER[$key] = '';
-}
-$fork_to = $_SERVER['fork_to'];
-$token_url = $_SERVER['token_url'];
-
-// Now make sure we have the couple of actual required variables.
-$required_variables = [
-    'REPO_TOKEN',
-    'PROJECT_URL',
-];
-$messages = [];
-foreach ($required_variables as $required_variable) {
-    if (empty($_SERVER[$required_variable])) {
-        $messages[] = new Message('Missing required environment variable ' . $required_variable, Message::ERROR);
-    }
-    if (!empty($messages)) {
-        create_output_and_exit($messages, 1);
-    }
-}
-
-$user_token = $_SERVER['REPO_TOKEN'];
-$project = null;
-$url = $_SERVER['PROJECT_URL'];
-$tokens = [];
-if (!empty($_SERVER['TOKENS'])) {
-    $tokens = @json_decode($_SERVER['TOKENS'], true);
-}
-if (!empty($_SERVER['PROJECT_DATA'])) {
-    $project = @unserialize(@json_decode($_SERVER['PROJECT_DATA']));
-}
+$url = $config->getProjectUrl();
 
 $valid_public_keys = [
     // Production key for violinist.io.
@@ -104,11 +61,11 @@ $valid_public_keys = [
 $pre_run_messages = [];
 $allow_assignees = false;
 
-if (!empty($_SERVER['LICENCE_KEY'])) {
+if ($licence_key = $config->getLicenceKey()) {
     $pre_run_messages[] = new Message('Licence key found in environment. Checking validity.', Message::COMMAND);
     $has_valid_key = false;
     foreach ($valid_public_keys as $valid_public_key) {
-        $checked = LicenceChecker::createFromLicenceAndKey($_SERVER['LICENCE_KEY'], $valid_public_key);
+        $checked = LicenceChecker::createFromLicenceAndKey($licence_key, $valid_public_key);
         if ($checked->isValid()) {
             $has_valid_key = true;
             $pre_run_messages[] = new Message('Licence key is valid for public key ' . $valid_public_key, Message::COMMAND);
@@ -117,7 +74,7 @@ if (!empty($_SERVER['LICENCE_KEY'])) {
     }
     if (!$has_valid_key) {
         $pre_run_messages[] = new Message('Licence key is not valid for any of the known public keys.', Message::COMMAND);
-        $pre_run_messages[] = new Message('Licence key: ' . $_SERVER['LICENCE_KEY'], Message::COMMAND);
+        $pre_run_messages[] = new Message('Licence key: ' . $licence_key, Message::COMMAND);
         create_output_and_exit($pre_run_messages, 1);
     } else {
         // Check if the licence is valid for the repository.
@@ -152,25 +109,20 @@ if (!empty($_SERVER['LICENCE_KEY'])) {
     create_output_and_exit($messages, 1);
 }
 
-$hostname = '';
-if (!empty($_SERVER['violinist_hostname'])) {
-    $hostname = $_SERVER['violinist_hostname'];
-}
-
 $logger = new ArrayLogger();
 $cosy = new CosyComposer(new CommandExecuter($logger, new ProcessFactory()));
 $cosy->setLogger($logger);
 $cosy->setUrl($url);
-$cosy->setViolinistHostname($hostname);
-$cosy->setAuthentication($user_token);
-$cosy->setUserToken($user_token);
-$cosy->setForkUser($fork_to);
-if ($project instanceof \Violinist\ProjectData\ProjectData) {
+$cosy->setViolinistHostname($config->getHostname());
+$cosy->setAuthentication($config->getRepoToken());
+$cosy->setUserToken($config->getRepoToken());
+$cosy->setForkUser($config->getForkTo());
+if ($project = $config->getProject()) {
     $cosy->setProject($project);
 }
 $cosy->setAssigneesAllowed($allow_assignees);
-$cosy->setTokenUrl($token_url);
-$cosy->setTokens($tokens);
+$cosy->setTokenUrl($config->getTokenUrl());
+$cosy->setTokens($config->getTokens());
 $cosy
     ->setTmpDir(
         sprintf(
