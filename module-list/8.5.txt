@@ -59,6 +59,7 @@ SPL
 sqlite3
 sqlsrv
 standard
+swoole
 tokenizer
 uri
 uuid
