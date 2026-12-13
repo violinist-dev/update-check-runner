@@ -12,13 +12,18 @@
     "symfony/dotenv": "^5.4",
     "violinist-dev/licence-check": "dev-main"
   },
+  "autoload": {
+    "psr-4": {
+      "Violinist\\UpdateCheckRunner\\": "src"
+    }
+  },
   "autoload-dev": {
     "psr-4": {
       "Violinist\\UpdateCheckRunner\\Tests\\": "tests"
     }
   },
   "scripts": {
-    "phpstan": "phpstan analyse tests runner.php",
+    "phpstan": "phpstan analyse src tests runner.php",
     "phpcs": "./vendor/bin/phpcs -pn"
   },
   "require-dev": {

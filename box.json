@@ -12,6 +12,10 @@
               "in": "vendor"
           },
           {
+              "name": "*.php",
+              "in": "src"
+          },
+          {
               "name": "composer.json",
               "in": "."
           },
