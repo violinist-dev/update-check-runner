@@ -2599,16 +2599,16 @@
         },
         {
             "name": "symfony/dotenv",
-            "version": "v5.4.54",
+            "version": "v5.4.59",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/dotenv.git",
-                "reference": "d51f4572c26fe6b16eb0625f6eba7013857abd05"
+                "reference": "3cb4f886426cf76e36250100e2ea71746f098040"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/dotenv/zipball/d51f4572c26fe6b16eb0625f6eba7013857abd05",
-                "reference": "d51f4572c26fe6b16eb0625f6eba7013857abd05",
+                "url": "https://api.github.com/repos/symfony/dotenv/zipball/3cb4f886426cf76e36250100e2ea71746f098040",
+                "reference": "3cb4f886426cf76e36250100e2ea71746f098040",
                 "shasum": ""
             },
             "require": {
@@ -2651,7 +2651,7 @@
                 "environment"
             ],
             "support": {
-                "source": "https://github.com/symfony/dotenv/tree/v5.4.54"
+                "source": "https://github.com/symfony/dotenv/tree/v5.4.59"
             },
             "funding": [
                 {
@@ -2671,7 +2671,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-30T06:17:47+00:00"
+            "time": "2026-12-10T06:41:06+00:00",
+            "published-time": "2026-12-16T08:13:33+00:00"
         },
         {
             "name": "symfony/options-resolver",
