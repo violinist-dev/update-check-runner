@@ -159,16 +159,16 @@
         },
         {
             "name": "composer/semver",
-            "version": "3.6.0",
+            "version": "3.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/semver.git",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf"
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/semver/zipball/d92543b7ede9c4ec6b59853cefb061e39866d2cf",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "url": "https://api.github.com/repos/composer/semver/zipball/b3f93f75858c53e9f064d1eacc6a8a00949ea643",
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643",
                 "shasum": ""
             },
             "require": {
@@ -220,7 +220,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/semver/issues",
-                "source": "https://github.com/composer/semver/tree/3.6.0"
+                "source": "https://github.com/composer/semver/tree/3.6.2"
             },
             "funding": [
                 {
@@ -232,8 +232,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T09:13:34+00:00",
-            "published-time": "2026-10-29T09:14:11+00:00"
+            "time": "2026-12-15T21:34:37+00:00",
+            "published-time": "2026-12-15T21:35:17+00:00"
         },
         {
             "name": "cweagans/composer-patches",
@@ -285,16 +285,16 @@
         },
         {
             "name": "eiriksm/cosy-composer",
-            "version": "1.5.1",
+            "version": "1.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/eiriksm/cosy-composer.git",
-                "reference": "12ce5378b9a01881e93e354524bbda8a224c2835"
+                "reference": "4cc2c44198560e065d7d954f7075932712a8b45d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eiriksm/cosy-composer/zipball/12ce5378b9a01881e93e354524bbda8a224c2835",
-                "reference": "12ce5378b9a01881e93e354524bbda8a224c2835",
+                "url": "https://api.github.com/repos/eiriksm/cosy-composer/zipball/4cc2c44198560e065d7d954f7075932712a8b45d",
+                "reference": "4cc2c44198560e065d7d954f7075932712a8b45d",
                 "shasum": ""
             },
             "require": {
@@ -346,10 +346,10 @@
             "description": "Library that runs updates for Violinist",
             "support": {
                 "issues": "https://github.com/eiriksm/cosy-composer/issues",
-                "source": "https://github.com/eiriksm/cosy-composer/tree/1.5.1"
+                "source": "https://github.com/eiriksm/cosy-composer/tree/1.5.2"
             },
-            "time": "2026-12-08T09:40:24+00:00",
-            "published-time": "2026-12-08T09:40:39+00:00"
+            "time": "2026-12-16T18:55:47+00:00",
+            "published-time": "2026-12-16T18:56:01+00:00"
         },
         {
             "name": "eiriksm/gitinfo",
@@ -391,22 +391,22 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.17.4",
+            "version": "7.19.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3"
+                "reference": "03a172fa651c5c99bddd36c9c75e9fc0bcd75324"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3",
-                "reference": "12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/03a172fa651c5c99bddd36c9c75e9fc0bcd75324",
+                "reference": "03a172fa651c5c99bddd36c9c75e9fc0bcd75324",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "guzzlehttp/promises": "^2.6.2",
-                "guzzlehttp/psr7": "^2.13.7",
+                "guzzlehttp/psr7": "^2.13.8",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -419,7 +419,7 @@
                 "bamarni/composer-bin-plugin": "^1.8.2",
                 "ext-curl": "*",
                 "guzzle/client-integration-tests": "3.0.3",
-                "guzzlehttp/test-server": "^0.7",
+                "guzzlehttp/test-server": "^0.8",
                 "php-http/message-factory": "^1.1",
                 "phpunit/phpunit": "^8.5.52 || ^9.6.34",
                 "psr/log": "^1.1 || ^2.0 || ^3.0"
@@ -499,7 +499,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.17.4"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.0"
             },
             "funding": [
                 {
@@ -515,8 +515,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-07T03:06:33+00:00",
-            "published-time": "2026-12-07T03:08:09+00:00"
+            "time": "2026-12-15T23:25:19+00:00",
+            "published-time": "2026-12-15T23:25:55+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -605,16 +605,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.7",
+            "version": "2.13.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb"
+                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/efbd6638fa19e42cefbe89ed4f3467ed473991bb",
-                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
+                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
                 "shasum": ""
             },
             "require": {
@@ -704,7 +704,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.7"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.8"
             },
             "funding": [
                 {
@@ -720,8 +720,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-06T00:13:21+00:00",
-            "published-time": "2026-12-06T00:14:32+00:00"
+            "time": "2026-12-15T23:17:28+00:00",
+            "published-time": "2026-12-15T23:18:08+00:00"
         },
         {
             "name": "http-interop/http-factory-guzzle",
@@ -1206,16 +1206,16 @@
         },
         {
             "name": "php-http/client-common",
-            "version": "2.7.3",
+            "version": "2.7.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/client-common.git",
-                "reference": "dcc6de29c90dd74faab55f71b79d89409c4bf0c1"
+                "reference": "6602a951a89bd42f73697d162028d4ca326ccafe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/client-common/zipball/dcc6de29c90dd74faab55f71b79d89409c4bf0c1",
-                "reference": "dcc6de29c90dd74faab55f71b79d89409c4bf0c1",
+                "url": "https://api.github.com/repos/php-http/client-common/zipball/6602a951a89bd42f73697d162028d4ca326ccafe",
+                "reference": "6602a951a89bd42f73697d162028d4ca326ccafe",
                 "shasum": ""
             },
             "require": {
@@ -1230,7 +1230,7 @@
             },
             "require-dev": {
                 "doctrine/instantiator": "^1.1",
-                "guzzlehttp/psr7": "^1.4",
+                "guzzlehttp/psr7": "^1.4 || ^2.0 || ^3.0",
                 "nyholm/psr7": "^1.2",
                 "phpunit/phpunit": "^7.5.20 || ^8.5.33 || ^9.6.7"
             },
@@ -1267,10 +1267,10 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/client-common/issues",
-                "source": "https://github.com/php-http/client-common/tree/2.7.3"
+                "source": "https://github.com/php-http/client-common/tree/2.7.4"
             },
-            "time": "2025-11-29T19:12:34+00:00",
-            "published-time": "2025-11-29T19:13:36+00:00"
+            "time": "2026-12-12T14:57:07+00:00",
+            "published-time": "2026-12-12T14:57:39+00:00"
         },
         {
             "name": "php-http/discovery",
@@ -3483,16 +3483,16 @@
         },
         {
             "name": "symfony/string",
-            "version": "v5.4.47",
+            "version": "v5.4.59",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/string.git",
-                "reference": "136ca7d72f72b599f2631aca474a4f8e26719799"
+                "reference": "f5266c4b64a048d78ef724d5dc4be0e92ca2a89f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/string/zipball/136ca7d72f72b599f2631aca474a4f8e26719799",
-                "reference": "136ca7d72f72b599f2631aca474a4f8e26719799",
+                "url": "https://api.github.com/repos/symfony/string/zipball/f5266c4b64a048d78ef724d5dc4be0e92ca2a89f",
+                "reference": "f5266c4b64a048d78ef724d5dc4be0e92ca2a89f",
                 "shasum": ""
             },
             "require": {
@@ -3549,7 +3549,7 @@
                 "utf8"
             ],
             "support": {
-                "source": "https://github.com/symfony/string/tree/v5.4.47"
+                "source": "https://github.com/symfony/string/tree/v5.4.59"
             },
             "funding": [
                 {
@@ -3561,12 +3561,16 @@
                     "type": "github"
                 },
                 {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
                     "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
                     "type": "tidelift"
                 }
             ],
-            "time": "2024-11-10T20:33:58+00:00",
-            "published-time": "2024-11-13T13:51:58+00:00"
+            "time": "2026-12-09T10:53:55+00:00",
+            "published-time": "2026-12-16T08:13:21+00:00"
         },
         {
             "name": "symfony/yaml",
@@ -4233,16 +4237,16 @@
         },
         {
             "name": "violinist-dev/symfony-cloud-security-checker",
-            "version": "3.0.0",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/violinist-dev/symfony-cloud-security-checker.git",
-                "reference": "1a45ebd47c92f4228f24cf729821b53e7a8bbd6a"
+                "reference": "121ddf2838e15ba42450bc3504044874c13f8722"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/violinist-dev/symfony-cloud-security-checker/zipball/1a45ebd47c92f4228f24cf729821b53e7a8bbd6a",
-                "reference": "1a45ebd47c92f4228f24cf729821b53e7a8bbd6a",
+                "url": "https://api.github.com/repos/violinist-dev/symfony-cloud-security-checker/zipball/121ddf2838e15ba42450bc3504044874c13f8722",
+                "reference": "121ddf2838e15ba42450bc3504044874c13f8722",
                 "shasum": ""
             },
             "require": {
@@ -4273,10 +4277,10 @@
             "description": "A wrapper for the symfony cli security checker",
             "support": {
                 "issues": "https://github.com/violinist-dev/symfony-cloud-security-checker/issues",
-                "source": "https://github.com/violinist-dev/symfony-cloud-security-checker/tree/3.0.0"
+                "source": "https://github.com/violinist-dev/symfony-cloud-security-checker/tree/3.1.0"
             },
-            "time": "2024-10-10T10:49:32+00:00",
-            "published-time": "2024-10-10T10:50:24+00:00"
+            "time": "2026-12-16T19:36:52+00:00",
+            "published-time": "2026-12-16T19:37:35+00:00"
         },
         {
             "name": "violinist-dev/timeframe-handler",
