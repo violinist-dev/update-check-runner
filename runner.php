@@ -167,7 +167,7 @@ $container->register('cosy', 'eiriksm\CosyComposer\CosyComposer')
     ->addMethodCall('setUrl', [$url])
     ->addMethodCall('setViolinistHostname', [$hostname]);
 
-/* @var \eiriksm\CosyComposer\CosyComposer $cosy */
+/** @var \eiriksm\CosyComposer\CosyComposer $cosy */
 $cosy = $container->get('cosy');
 $cosy->setAuthentication($user_token);
 $cosy->setUserToken($user_token);
