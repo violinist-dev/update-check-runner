@@ -4233,16 +4233,16 @@
         },
         {
             "name": "violinist-dev/symfony-cloud-security-checker",
-            "version": "3.0.0",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/violinist-dev/symfony-cloud-security-checker.git",
-                "reference": "1a45ebd47c92f4228f24cf729821b53e7a8bbd6a"
+                "reference": "121ddf2838e15ba42450bc3504044874c13f8722"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/violinist-dev/symfony-cloud-security-checker/zipball/1a45ebd47c92f4228f24cf729821b53e7a8bbd6a",
-                "reference": "1a45ebd47c92f4228f24cf729821b53e7a8bbd6a",
+                "url": "https://api.github.com/repos/violinist-dev/symfony-cloud-security-checker/zipball/121ddf2838e15ba42450bc3504044874c13f8722",
+                "reference": "121ddf2838e15ba42450bc3504044874c13f8722",
                 "shasum": ""
             },
             "require": {
@@ -4273,10 +4273,10 @@
             "description": "A wrapper for the symfony cli security checker",
             "support": {
                 "issues": "https://github.com/violinist-dev/symfony-cloud-security-checker/issues",
-                "source": "https://github.com/violinist-dev/symfony-cloud-security-checker/tree/3.0.0"
+                "source": "https://github.com/violinist-dev/symfony-cloud-security-checker/tree/3.1.0"
             },
-            "time": "2024-10-10T10:49:32+00:00",
-            "published-time": "2024-10-10T10:50:24+00:00"
+            "time": "2026-12-16T19:36:52+00:00",
+            "published-time": "2026-12-16T19:37:35+00:00"
         },
         {
             "name": "violinist-dev/timeframe-handler",
