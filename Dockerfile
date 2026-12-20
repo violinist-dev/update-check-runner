@@ -27,7 +27,7 @@ RUN composer require league/flysystem twig/twig league/mime-type-detection && co
     # writing this is coincidentally also the highest (we only support Composer version 2)
     # but this has very recently changed, and will probably change again in the future.
     && rm -rf /usr/local/bin/composer \
-    && wget https://getcomposer.org/download/latest-${COMPOSER_VERSION}.x/composer.phar -O /tmp/composer \
+    && curl -fsSL --retry 10 --compressed --retry-all-errors -o  /tmp/composer https://getcomposer.org/download/latest-${COMPOSER_VERSION}.x/composer.phar \
     && chmod 755 /tmp/composer \
     && mv /tmp/composer /usr/local/bin/composer \
     && /usr/local/bin/composer self-update --${COMPOSER_SELF_UPDATE} \
@@ -47,7 +47,10 @@ ENV COMPOSER_VERSION=${COMPOSER_VERSION}
 ENV COMPOSER_SELF_UPDATE=${COMPOSER_SELF_UPDATE}
 ENV VIOLINIST=1
 ENV CI=1
-ENV COMPOSER_NO_BLOCKING=1
+# Do not block updates because of security advisories or abandoned packages.
+# Composer 2.2 LTS has no dependency blocking at all, so it needs nothing here.
+ENV COMPOSER_POLICY_ADVISORIES_BLOCK=0
+ENV COMPOSER_POLICY_ABANDONED_BLOCK=0
 
 # Used when we are doing the actual commits.
 ENV GIT_AUTHOR_NAME=violinist-bot
