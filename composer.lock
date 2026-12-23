@@ -285,16 +285,16 @@
         },
         {
             "name": "eiriksm/cosy-composer",
-            "version": "1.5.12",
+            "version": "1.5.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/eiriksm/cosy-composer.git",
-                "reference": "bdda482b1c79bc4260dd57abffda29e2f1c7f918"
+                "reference": "189c9978905b495ccc8afb5499aef4f3203d5d64"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eiriksm/cosy-composer/zipball/bdda482b1c79bc4260dd57abffda29e2f1c7f918",
-                "reference": "bdda482b1c79bc4260dd57abffda29e2f1c7f918",
+                "url": "https://api.github.com/repos/eiriksm/cosy-composer/zipball/189c9978905b495ccc8afb5499aef4f3203d5d64",
+                "reference": "189c9978905b495ccc8afb5499aef4f3203d5d64",
                 "shasum": ""
             },
             "require": {
@@ -346,10 +346,10 @@
             "description": "Library that runs updates for Violinist",
             "support": {
                 "issues": "https://github.com/eiriksm/cosy-composer/issues",
-                "source": "https://github.com/eiriksm/cosy-composer/tree/1.5.12"
+                "source": "https://github.com/eiriksm/cosy-composer/tree/1.5.13"
             },
-            "time": "2026-12-22T21:07:28+00:00",
-            "published-time": "2026-12-22T21:07:47+00:00"
+            "time": "2026-12-23T05:28:29+00:00",
+            "published-time": "2026-12-23T05:28:48+00:00"
         },
         {
             "name": "eiriksm/gitinfo",
