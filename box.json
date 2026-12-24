@@ -1,7 +1,7 @@
 {
   "main": "runner.php",
   "chmod": "0700",
-  "check-requirements": true,
+  "check-requirements": false,
   "finder": [
           {
               "notName": "/LICENSE|.*\\.md|.*\\.dist|Makefile|composer\\.json|composer\\.lock/",
