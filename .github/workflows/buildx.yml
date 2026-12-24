@@ -54,6 +54,38 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Build for the native platform only, and make sure the runner actually works
+      # before we publish anything. The push below reuses these cached layers.
+      - name: Build Docker image for smoke test
+        continue-on-error: true
+        id: smokebuild
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          platforms: linux/amd64
+          context: .
+          load: true
+          tags: update-check-runner:smoke-test
+          build-args: |
+            PHP_VERSION=${{ matrix.php-version }}
+            COMPOSER_VERSION=${{ matrix.composer-version }}
+      - name: Wait to retry
+        if: steps.smokebuild.outcome != 'success'
+        run: |
+          sleep 60
+      - name: Build Docker image for smoke test
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        if: steps.smokebuild.outcome != 'success'
+        with:
+          platforms: linux/amd64
+          context: .
+          load: true
+          tags: update-check-runner:smoke-test
+          build-args: |
+            PHP_VERSION=${{ matrix.php-version }}
+            COMPOSER_VERSION=${{ matrix.composer-version }}
+      - name: Smoke test
+        run: ./tests/smoke-test.sh update-check-runner:smoke-test
+
       - name: Build and push Docker image
         continue-on-error: true
         id: buildx1
