@@ -285,16 +285,16 @@
         },
         {
             "name": "eiriksm/cosy-composer",
-            "version": "1.5.14",
+            "version": "1.5.17",
             "source": {
                 "type": "git",
                 "url": "https://github.com/eiriksm/cosy-composer.git",
-                "reference": "abdd8992e7f65b289f48342d889a999e0c87faa0"
+                "reference": "f7974b8059a58d406279eabb5251e449a65e50ab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eiriksm/cosy-composer/zipball/abdd8992e7f65b289f48342d889a999e0c87faa0",
-                "reference": "abdd8992e7f65b289f48342d889a999e0c87faa0",
+                "url": "https://api.github.com/repos/eiriksm/cosy-composer/zipball/f7974b8059a58d406279eabb5251e449a65e50ab",
+                "reference": "f7974b8059a58d406279eabb5251e449a65e50ab",
                 "shasum": ""
             },
             "require": {
@@ -346,10 +346,10 @@
             "description": "Library that runs updates for Violinist",
             "support": {
                 "issues": "https://github.com/eiriksm/cosy-composer/issues",
-                "source": "https://github.com/eiriksm/cosy-composer/tree/1.5.14"
+                "source": "https://github.com/eiriksm/cosy-composer/tree/1.5.17"
             },
-            "time": "2026-12-24T16:42:43+00:00",
-            "published-time": "2026-12-24T16:43:03+00:00"
+            "time": "2026-12-26T07:59:11+00:00",
+            "published-time": "2026-12-26T07:59:27+00:00"
         },
         {
             "name": "eiriksm/gitinfo",
@@ -520,16 +520,16 @@
         },
         {
             "name": "guzzlehttp/promises",
-            "version": "2.6.2",
+            "version": "2.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/promises.git",
-                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd"
+                "reference": "3cecfccb76385ca591302f0b1ee66f57e1b63652"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/promises/zipball/72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
-                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
+                "url": "https://api.github.com/repos/guzzle/promises/zipball/3cecfccb76385ca591302f0b1ee66f57e1b63652",
+                "reference": "3cecfccb76385ca591302f0b1ee66f57e1b63652",
                 "shasum": ""
             },
             "require": {
@@ -584,7 +584,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/promises/issues",
-                "source": "https://github.com/guzzle/promises/tree/2.6.2"
+                "source": "https://github.com/guzzle/promises/tree/2.6.3"
             },
             "funding": [
                 {
@@ -600,8 +600,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-21T03:45:23+00:00",
-            "published-time": "2026-11-21T03:46:19+00:00"
+            "time": "2026-12-25T19:48:14+00:00",
+            "published-time": "2026-12-25T19:49:24+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
@@ -784,16 +784,16 @@
         },
         {
             "name": "knplabs/github-api",
-            "version": "v3.16.1",
+            "version": "v3.17.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/KnpLabs/php-github-api.git",
-                "reference": "5c4f31019c8fdbf5e678201c09c54dd360eee42f"
+                "reference": "41d28001737495f4431325cede927d89d6d25ede"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/KnpLabs/php-github-api/zipball/5c4f31019c8fdbf5e678201c09c54dd360eee42f",
-                "reference": "5c4f31019c8fdbf5e678201c09c54dd360eee42f",
+                "url": "https://api.github.com/repos/KnpLabs/php-github-api/zipball/41d28001737495f4431325cede927d89d6d25ede",
+                "reference": "41d28001737495f4431325cede927d89d6d25ede",
                 "shasum": ""
             },
             "require": {
@@ -860,7 +860,7 @@
             ],
             "support": {
                 "issues": "https://github.com/KnpLabs/php-github-api/issues",
-                "source": "https://github.com/KnpLabs/php-github-api/tree/v3.16.1"
+                "source": "https://github.com/KnpLabs/php-github-api/tree/v3.17.0"
             },
             "funding": [
                 {
@@ -868,8 +868,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-08-18T07:59:04+00:00",
-            "published-time": "2026-08-18T07:59:14+00:00"
+            "time": "2026-12-25T15:31:43+00:00",
+            "published-time": "2026-12-25T15:31:50+00:00"
         },
         {
             "name": "league/flysystem",
