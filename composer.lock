@@ -3924,16 +3924,16 @@
         },
         {
             "name": "violinist-dev/composer-updater",
-            "version": "2.0.1",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/violinist-dev/composer-updater.git",
-                "reference": "ea91422502ea169420cf4f0d4d233a0d96958ad0"
+                "reference": "3b30f56f8f5e8e02cef1a933d5d6c8605533dfc2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/violinist-dev/composer-updater/zipball/ea91422502ea169420cf4f0d4d233a0d96958ad0",
-                "reference": "ea91422502ea169420cf4f0d4d233a0d96958ad0",
+                "url": "https://api.github.com/repos/violinist-dev/composer-updater/zipball/3b30f56f8f5e8e02cef1a933d5d6c8605533dfc2",
+                "reference": "3b30f56f8f5e8e02cef1a933d5d6c8605533dfc2",
                 "shasum": ""
             },
             "require": {
@@ -3966,10 +3966,10 @@
             "description": "Updater package",
             "support": {
                 "issues": "https://github.com/violinist-dev/composer-updater/issues",
-                "source": "https://github.com/violinist-dev/composer-updater/tree/2.0.1"
+                "source": "https://github.com/violinist-dev/composer-updater/tree/2.1.0"
             },
-            "time": "2024-09-18T19:19:34+00:00",
-            "published-time": "2024-09-18T19:23:00+00:00"
+            "time": "2027-01-01T19:50:42+00:00",
+            "published-time": "2027-01-01T19:51:15+00:00"
         },
         {
             "name": "violinist-dev/git-log-format",
