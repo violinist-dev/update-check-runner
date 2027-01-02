@@ -134,18 +134,20 @@ jobs:
             sleep 5
           done
           # Check if user exists before creating, with retry logic
+          # GitLab can still drop connections at this point. The step runs with bash -e,
+          # so curl needs "|| true" for the loops below to get a chance to retry.
           user_attempts=0
-          max_user_attempts=5
+          max_user_attempts=20
           while true; do
             # First, check if the user already exists
             user_check_status=$(curl -s -o /dev/null -w "%{http_code}" --header "Authorization: Bearer $token" \
-              "http://localhost:2200/api/v4/users?username=violinist-bot")
+              "http://localhost:2200/api/v4/users?username=violinist-bot" || true)
 
             if [ "$user_check_status" -eq 200 ]; then
               # User exists, check if we got a result
               user_exists=$(curl -s --header "Authorization: Bearer $token" \
-                "http://localhost:2200/api/v4/users?username=violinist-bot" | jq -r 'length')
-              if [ "$user_exists" -gt 0 ]; then
+                "http://localhost:2200/api/v4/users?username=violinist-bot" | jq -r 'length' || true)
+              if [ "${user_exists:-0}" -gt 0 ]; then
                 echo "User violinist-bot already exists"
                 break
               fi
@@ -155,7 +157,7 @@ jobs:
             user_response=$(mktemp)
             user_status=$(curl -v --request POST --header "Authorization: Bearer $token" \
               --header "Content-Type: application/json" --data '{"email": "test@test.com","password":"0BaHbL8Zp","username":"violinist-bot","name":"violinist-bot","skip_confirmation":true}' \
-              --url http://localhost:2200/api/v4/users -o "$user_response" -w "%{http_code}")
+              --url http://localhost:2200/api/v4/users -o "$user_response" -w "%{http_code}" || true)
 
             if [ "$user_status" -eq 201 ]; then
               echo "User created successfully"
@@ -180,7 +182,7 @@ jobs:
           max_pat_attempts=10
           while true; do
             pat_response=$(curl --retry 12 --retry-all-errors --request POST --header "Authorization: Bearer $token" --data "name=mytoken" \
-              --data "scopes[]=api&scopes[]=write_repository" -s "http://localhost:2200/api/v4/users/2/personal_access_tokens")
+              --data "scopes[]=api&scopes[]=write_repository" -s "http://localhost:2200/api/v4/users/2/personal_access_tokens" || true)
             export pat=$(echo "$pat_response" | jq -r '.token' 2>/dev/null)
             if [ -n "$pat" ] && [ "$pat" != "null" ]; then
               echo "PAT retrieved"
@@ -199,13 +201,13 @@ jobs:
           # Create a project with the newly created token:
           #  https://docs.gitlab.com/ee/api/projects.html#create-a-project
           project_attempts=0
-          max_project_attempts=5
+          max_project_attempts=20
           while true; do
             project_response=$(mktemp)
             project_status=$(curl -v --request POST --header "PRIVATE-TOKEN: $pat" \
               --header "Content-Type: application/json" --data '{
               "path": "new-project"}' \
-              --url "http://localhost:2200/api/v4/projects/" -o "$project_response" -w "%{http_code}")
+              --url "http://localhost:2200/api/v4/projects/" -o "$project_response" -w "%{http_code}" || true)
             echo "Project creation attempt response: $(cat $project_response)"
             if [ "$project_status" -eq 201 ]; then
               echo "Project created successfully"
@@ -214,7 +216,7 @@ jobs:
             fi
             if [ "$project_status" -eq 409 ] || [ "$project_status" -eq 400 ]; then
               project_exists=$(curl -s -o /dev/null -w "%{http_code}" --header "PRIVATE-TOKEN: $pat" \
-                "http://localhost:2200/api/v4/projects/violinist-bot%2Fnew-project")
+                "http://localhost:2200/api/v4/projects/violinist-bot%2Fnew-project" || true)
               if [ "$project_exists" -eq 200 ]; then
                 echo "Project already exists (status: ${project_status})"
                 rm -f "$project_response"
